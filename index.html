@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBSIDIAN OPS — Zombies</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0c10'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ff8a1e' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ff8a1e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gl"></canvas>
+
+    <!-- ===== IN-GAME HUD ===== -->
+    <div id="hud" class="hidden">
+      <div id="vignette"></div>
+      <div id="lowhp"></div>
+
+      <div id="crosshair">
+        <span class="ch l"></span><span class="ch r"></span>
+        <span class="ch t"></span><span class="ch b"></span>
+        <span class="ch dot"></span>
+      </div>
+      <div id="hitmarker"></div>
+
+      <div id="round-box">
+        <div class="rb-label">ROUND</div>
+        <div id="round-num">1</div>
+      </div>
+
+      <div id="announce"></div>
+      <div id="subannounce"></div>
+
+      <div id="powerup-row"></div>
+
+      <div id="interact"></div>
+
+      <div id="downed-box" class="hidden">
+        <div id="downed-text">BLEEDING OUT</div>
+      </div>
+
+      <div id="bottom-left">
+        <div id="chip-box" class="hidden">
+          <span class="chip-key">T</span>
+          <span>
+            <span id="chip-name">CHIP</span>
+            <span id="chip-desc"></span>
+          </span>
+        </div>
+        <div id="perk-row"></div>
+        <div id="health-wrap">
+          <div id="health-fill"></div>
+        </div>
+      </div>
+
+      <div id="bottom-right">
+        <div id="points-feed"></div>
+        <div id="points">500</div>
+        <div id="wpn-name">MK-1 SIDEARM</div>
+        <div id="ammo"><span id="ammo-mag">8</span><span class="ammo-sep">/</span><span id="ammo-res">72</span></div>
+        <div id="nade-count">✸ 2</div>
+        <div id="fuel-wrap"><div id="fuel-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- ===== MAIN MENU ===== -->
+    <div id="menu" class="screen">
+      <div class="menu-bg"></div>
+      <div class="scanlines"></div>
+      <div class="menu-inner">
+        <div class="title-block">
+          <h1 class="game-title">OBSIDIAN&nbsp;OPS</h1>
+          <div class="game-sub">— Z O M B I E S —</div>
+        </div>
+        <div class="menu-buttons">
+          <button class="mbtn" id="btn-play">SOLO ZOMBIES</button>
+          <button class="mbtn" id="btn-howto">HOW TO PLAY</button>
+          <button class="mbtn" id="btn-settings">SETTINGS</button>
+        </div>
+        <div class="menu-foot">A fan-made browser homage to the classic round-based zombies formula. Original code &amp; assets — not affiliated with Activision.</div>
+      </div>
+    </div>
+
+    <!-- ===== HOW TO PLAY ===== -->
+    <div id="howto" class="screen hidden">
+      <div class="menu-bg"></div>
+      <div class="panel">
+        <h2>HOW TO PLAY</h2>
+        <div class="howto-cols">
+          <div>
+            <h3>MOVEMENT</h3>
+            <ul>
+              <li><b>W A S D</b> — move</li>
+              <li><b>SHIFT</b> — sprint</li>
+              <li><b>SPACE</b> — jump / <b>hold in air</b> to boost-thrust</li>
+              <li><b>C</b> while sprinting — power slide</li>
+              <li><b>MOUSE</b> — look</li>
+            </ul>
+            <h3>COMBAT</h3>
+            <ul>
+              <li><b>LEFT CLICK</b> — fire &nbsp;·&nbsp; <b>RIGHT CLICK</b> — aim</li>
+              <li><b>R</b> — reload &nbsp;·&nbsp; <b>V</b> — melee &nbsp;·&nbsp; <b>G</b> — grenade</li>
+              <li><b>Q / 1 / 2 / 3 / scroll</b> — switch weapon</li>
+              <li><b>E</b> — buy / interact / repair barriers</li>
+              <li><b>T</b> — use your Stim Chip</li>
+            </ul>
+          </div>
+          <div>
+            <h3>SURVIVE</h3>
+            <ul>
+              <li>Zombies tear through <b>barricades</b> — repair them with <b>E</b> for points.</li>
+              <li>Earn <b>points</b>: 10 per hit, bonus per kill, extra for headshots.</li>
+              <li>Open the <b>gates</b> (750) to reach the north yard, then flip the <b>POWER switch</b> — perks and the Overclock station don't work without it.</li>
+              <li>Two swipes will drop you. <b>SECOND WIND</b> (500) gets you back up — but you lose your perks.</li>
+              <li>The <b>mystery crate</b> (950) can move. Every 5th round, something big shows up.</li>
+            </ul>
+          </div>
+        </div>
+        <button class="mbtn back" data-back>BACK</button>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS ===== -->
+    <div id="settings" class="screen hidden">
+      <div class="menu-bg"></div>
+      <div class="panel">
+        <h2>SETTINGS</h2>
+        <div class="setting-row">
+          <label>MOUSE SENSITIVITY</label>
+          <input type="range" id="set-sens" min="0.2" max="3" step="0.05" value="1" />
+          <span class="setval" id="val-sens">1.00</span>
+        </div>
+        <div class="setting-row">
+          <label>FIELD OF VIEW</label>
+          <input type="range" id="set-fov" min="60" max="110" step="1" value="75" />
+          <span class="setval" id="val-fov">75</span>
+        </div>
+        <div class="setting-row">
+          <label>VOLUME</label>
+          <input type="range" id="set-vol" min="0" max="1" step="0.05" value="0.7" />
+          <span class="setval" id="val-vol">70%</span>
+        </div>
+        <button class="mbtn back" data-back>BACK</button>
+      </div>
+    </div>
+
+    <!-- ===== PAUSE ===== -->
+    <div id="pause" class="screen hidden">
+      <div class="pause-bg"></div>
+      <div class="panel">
+        <h2>PAUSED</h2>
+        <div class="menu-buttons">
+          <button class="mbtn" id="btn-resume">RESUME</button>
+          <button class="mbtn" id="btn-pause-settings">SETTINGS</button>
+          <button class="mbtn" id="btn-restart">RESTART</button>
+          <button class="mbtn" id="btn-quit">QUIT TO MENU</button>
+        </div>
+        <div class="pause-hint">If RESUME doesn't grab the mouse right away, wait a second and click it again — browsers enforce a short cooldown.</div>
+      </div>
+    </div>
+
+    <!-- ===== DEATH SCREEN ===== -->
+    <div id="dead" class="screen hidden">
+      <div class="dead-bg"></div>
+      <div class="panel dead-panel">
+        <h2 class="dead-title">YOU DIED</h2>
+        <div class="dead-stats">
+          <div>SURVIVED TO ROUND <span id="stat-round">1</span></div>
+          <div><span id="stat-kills">0</span> KILLS</div>
+          <div><span id="stat-points">0</span> POINTS EARNED</div>
+        </div>
+        <div class="menu-buttons">
+          <button class="mbtn" id="btn-retry">TRY AGAIN</button>
+          <button class="mbtn" id="btn-dead-menu">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== NO MOBILE ===== -->
+    <div id="nomobile" class="screen hidden">
+      <div class="menu-bg"></div>
+      <div class="panel"><h2>KEYBOARD + MOUSE REQUIRED</h2>
+        <p style="text-align:center">This game needs a desktop browser with a keyboard and mouse.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
