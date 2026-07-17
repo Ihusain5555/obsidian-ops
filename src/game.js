@@ -7,6 +7,7 @@ import { Horde } from './zombies.js';
 import { HUD } from './hud.js';
 import { SFX } from './audio.js';
 import { WEAPONS, DEATH_MACHINE, makeWeaponState, buildViewmodel, rollBox, displayName } from './weapons.js';
+import { META } from './meta.js';
 
 const POWERUP_DEFS = {
   maxammo: { label: 'MAX AMMO', color: 0x37d3e0, weight: 1 },
@@ -165,7 +166,7 @@ export class Game {
     this.map.reset();
 
     this.state = {
-      points: 500,
+      points: 650,
       totalEarned: 0,
       kills: 0,
       weapons: [makeWeaponState('mk1')],
@@ -203,6 +204,7 @@ export class Game {
       recoilPitch: 0,
       downState: null,         // {mode:'bleed'|'revive', t}
       graceT: 0,
+      goldThisRun: 0,
     };
     this.player.pos.copy(this.map.playerSpawn);
     this.player.vel.set(0, 0, 0);
@@ -214,15 +216,24 @@ export class Game {
     this.player.pitch = 0;
     this.player.speedMult = 1;
     this.player.chipSpeedMult = 1;
+
+    // --- Permanent meta upgrades (bought with Gold Coins) ---
+    if (META.has('headstart')) this.state.points += 300;
+    if (META.has('vitality')) this.player.maxHealth += 50;
+    if (META.has('munitions')) this.state.grenades = Math.min(4, this.state.grenades + 2);
+    if (META.has('fortune')) this.state.chip = CHIPS[Math.floor(Math.random() * CHIPS.length)];
+    this.player.health = this.player.maxHealth;
+
     this.deathTimer = -1;
 
     this.equipViewmodel();
     this.horde.startRound(1);
     HUD.setPoints(this.state.points);
+    HUD.setGold(META.gold);
     HUD.setPerks([]);
     HUD.setPowerups([]);
-    HUD.setGrenades(2);
-    HUD.setChip(null);
+    HUD.setGrenades(this.state.grenades);
+    HUD.setChip(this.state.chip);
     HUD.setDowned(false);
     HUD.show();
     HUD.announce('FORSAKEN YARD', 'SURVIVE');
@@ -348,6 +359,7 @@ export class Game {
   onKill(z, headshot) {
     const s = this.state;
     s.kills++;
+    this.creditKillGold(z.boss);
     if (z.boss) {
       this.awardPoints(500);
       this.spawnPowerup(z.pos, true);
@@ -365,6 +377,14 @@ export class Game {
     s.totalEarned += amt;
     HUD.setPoints(s.points);
     HUD.pointsFeed(amt);
+  }
+
+  // Gold Coins: persistent meta currency, banked on every kill (kept between runs).
+  creditKillGold(boss) {
+    const n = META.killGold(boss);
+    META.gold += n;
+    this.state.goldThisRun += n;
+    HUD.setGold(META.gold);
   }
 
   spendPoints(n) {
@@ -411,6 +431,7 @@ export class Game {
         this.spawnParticles(z.pos.clone().setY(z.y + 1.2), 0x8a1111, 6);
         if (killType > 0) {
           this.state.kills++;
+          this.creditKillGold(z.boss);
           if (z.boss) { this.awardPoints(500); this.spawnPowerup(z.pos, true); }
           else {
             this.awardPoints(130);
@@ -480,6 +501,7 @@ export class Game {
         const killType = z.takeDamage(dmg, false);
         if (killType > 0) {
           this.state.kills++;
+          this.creditKillGold(z.boss);
           if (z.boss) { this.awardPoints(500); this.spawnPowerup(z.pos, true); }
           else this.awardPoints(60);
         } else {
@@ -1125,10 +1147,13 @@ export class Game {
       if (this.deathTimer <= 0) {
         this.playing = false;
         document.exitPointerLock();
+        META.save();
         this.cb.onDead({
           round: this.horde.round,
           kills: s.kills,
           points: s.totalEarned,
+          gold: s.goldThisRun,
+          goldTotal: META.gold,
         });
       }
     }

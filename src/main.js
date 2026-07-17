@@ -2,6 +2,7 @@
 import { Game } from './game.js';
 import { HUD } from './hud.js';
 import { setVolume, unlockAudio } from './audio.js';
+import { META, META_UPGRADES } from './meta.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('gl');
@@ -37,7 +38,7 @@ bindSlider('set-vol', 'val-vol', 'vol', (v) => Math.round(v * 100) + '%');
 setVolume(settings.vol);
 
 // ---------- Screens ----------
-const screens = ['menu', 'howto', 'settings', 'pause', 'dead', 'nomobile'];
+const screens = ['menu', 'upgrades', 'howto', 'settings', 'pause', 'dead', 'nomobile'];
 let settingsReturnTo = 'menu';
 
 function show(id) {
@@ -47,18 +48,45 @@ function hideAll() {
   for (const s of screens) $(s).classList.add('hidden');
 }
 
+// ---------- Gold upgrades (permanent, bought with Gold Coins) ----------
+function renderUpgrades() {
+  $('up-gold').textContent = META.gold.toLocaleString();
+  const list = $('up-list');
+  list.innerHTML = '';
+  for (const u of META_UPGRADES) {
+    const owned = META.has(u.id);
+    const afford = META.gold >= u.cost;
+    const card = document.createElement('div');
+    card.className = 'up-card' + (owned ? ' owned' : '');
+    card.innerHTML = `<div class="up-info"><div class="up-name">${u.name}</div><div class="up-desc">${u.desc}</div></div>`;
+    const btn = document.createElement('button');
+    btn.className = 'up-buy';
+    if (owned) {
+      btn.textContent = 'OWNED';
+      btn.disabled = true;
+    } else {
+      btn.innerHTML = `◈ ${u.cost.toLocaleString()}`;
+      if (!afford) { btn.disabled = true; btn.classList.add('cant'); }
+      btn.addEventListener('click', () => { if (META.buy(u.id)) renderUpgrades(); });
+    }
+    card.appendChild(btn);
+    list.appendChild(card);
+  }
+}
+
 // ---------- Game lifecycle ----------
 let game = null;
 let inRun = false; // a run exists (may be paused)
 
 function startRun() {
   unlockAudio();
+  META.save();
   if (!game) {
     game = new Game(canvas, settings, {
       onDead: (stats) => {
         inRun = false;
         HUD.hide();
-        HUD.showDeath(stats.round, stats.kills, stats.points);
+        HUD.showDeath(stats.round, stats.kills, stats.points, stats.gold, stats.goldTotal);
       },
     });
   }
@@ -77,6 +105,7 @@ function resumeRun() {
 }
 
 function quitToMenu() {
+  META.save();
   if (game) {
     game.playing = false;
     game.setPaused(true);
@@ -99,6 +128,7 @@ document.addEventListener('pointerlockchange', () => {
 $('btn-play').addEventListener('click', startRun);
 $('btn-howto').addEventListener('click', () => { settingsReturnTo = 'menu'; show('howto'); });
 $('btn-settings').addEventListener('click', () => { settingsReturnTo = 'menu'; show('settings'); });
+$('btn-upgrades').addEventListener('click', () => { settingsReturnTo = 'menu'; renderUpgrades(); show('upgrades'); });
 
 document.querySelectorAll('[data-back]').forEach((b) =>
   b.addEventListener('click', () => {

@@ -5,6 +5,7 @@
   --red: #d92b2b;
   --ink: #0a0c10;
   --panel: rgba(10, 13, 18, 0.92);
+  --gold: #ffcf5c;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -329,3 +330,48 @@ html, body, #app {
   animation: downpulse 0.9s ease-in-out infinite;
 }
 @keyframes downpulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* ============ GOLD COINS (persistent currency) ============ */
+#gold-box {
+  position: absolute; right: 2.4rem; top: 1.9rem;
+  display: flex; align-items: center; gap: 0.35rem;
+  font-family: 'Orbitron', monospace; font-weight: 700; font-size: 1.4rem;
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(255, 207, 92, 0.5);
+}
+.gold-ico { font-size: 1.1rem; filter: drop-shadow(0 0 6px rgba(255, 207, 92, 0.8)); }
+#gold-box.bump { animation: goldbump 0.3s ease-out; }
+@keyframes goldbump { 0% { transform: scale(1.28); filter: brightness(1.7); } 100% { transform: scale(1); } }
+
+.dead-gold { color: var(--gold) !important; margin-top: 0.35rem; font-size: 0.95rem; }
+.dead-gold span { color: var(--gold); }
+
+/* Gold upgrades panel */
+.gold-banner {
+  font-family: 'Orbitron', monospace; font-size: 1.3rem; font-weight: 700;
+  color: var(--gold); letter-spacing: 0.1em; margin-bottom: 1.2rem;
+  text-shadow: 0 0 14px rgba(255, 207, 92, 0.5);
+}
+.up-list { display: flex; flex-direction: column; gap: 0.6rem; width: min(520px, 84vw); }
+.up-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.7rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid var(--gold);
+}
+.up-card.owned { opacity: 0.6; border-left-color: #6a6a6a; }
+.up-info { text-align: left; }
+.up-name { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; color: #f0f0ee; }
+.up-desc { font-size: 0.92rem; color: #b6b6b6; margin-top: 0.1rem; }
+.up-buy {
+  font-family: 'Orbitron', monospace; font-weight: 700; font-size: 0.85rem;
+  color: #1a140a; background: var(--gold);
+  border: none; padding: 0.5rem 0.9rem; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 0 12px rgba(255, 207, 92, 0.4);
+}
+.up-buy:hover:not(:disabled) { filter: brightness(1.12); }
+.up-buy:disabled { cursor: default; }
+.up-buy.cant { background: transparent; color: #ff7d7d; border: 1px solid #7a2b2b; box-shadow: none; }
+.up-card.owned .up-buy { background: transparent; color: #8a8a8a; border: 1px solid #444; box-shadow: none; }
+.up-hint { font-size: 0.85rem; color: #888; margin-top: 1.1rem; max-width: 460px; text-align: center; }

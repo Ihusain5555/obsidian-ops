@@ -34,6 +34,16 @@ export const HUD = {
 
   setPoints(p) { $('points').textContent = p.toLocaleString(); },
 
+  setGold(total) {
+    const el = $('gold-amt');
+    if (!el) return;
+    el.textContent = total.toLocaleString();
+    const box = $('gold-box');
+    box.classList.remove('bump');
+    void box.offsetWidth;
+    box.classList.add('bump');
+  },
+
   pointsFeed(amount) {
     const el = document.createElement('div');
     el.className = 'pf-item' + (amount < 0 ? ' neg' : '');
@@ -137,10 +147,12 @@ export const HUD = {
     document.getElementById('crosshair').style.setProperty('--sp', px + 'px');
   },
 
-  showDeath(round, kills, points) {
+  showDeath(round, kills, points, gold = 0, goldTotal = 0) {
     $('stat-round').textContent = round;
     $('stat-kills').textContent = kills;
     $('stat-points').textContent = points.toLocaleString();
+    $('stat-gold-run').textContent = gold.toLocaleString();
+    $('stat-gold').textContent = goldTotal.toLocaleString();
     $('dead').classList.remove('hidden');
   },
 };

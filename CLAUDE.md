@@ -72,9 +72,12 @@ these resolutions are binding for every overlap:
     boosts (former coin shop). Needs one unified price ladder in M7.
   - **XP = a level bar, not a wallet.** Earn 1/kill (elite 4); fills `10 + level*6`; each level → pick
     1 of 3 FREE upgrades. Never spent.
-  - **LEGACY** — the only cross-run meta currency (persists). Earn a % of leftover Points banked on
-    death; spend on permanent account upgrades from the menu. New additive localStorage key.
-  - Cosmetics (skins) leave the combat economy → earned via achievements/bestiary or bought with Legacy.
+  - **GOLD COINS** — the cross-run meta currency (persists; rebrand of "Legacy"). **IMPLEMENTED.**
+    Earned directly on every kill (10–100 per regular zombie, 500 per boss; +25% with SCAVENGER),
+    banked forever, spent on permanent upgrades in the menu's GOLD UPGRADES panel. Stored under the new
+    localStorage key `obsidian-city-meta` (settings schema untouched). Every kill pays twice: Points to
+    spend this run + Gold to keep.
+  - Cosmetics (skins) leave the combat economy → achievements/bestiary or Gold Coins.
 - **Menu:** keep OO's cinematic menu **style**, but incorporate the GZ loadout-hub content
   (difficulty, loadout, mutators, companion role, nickname, records, meta panels) into it. Don't lose
   features.
@@ -93,7 +96,7 @@ The full feature ledger (every picked OO + GZ system, mapped to milestones with 
 ## Design flags (raised, not yet decided by owner)
 
 - ~~Four economies is a lot~~ **RESOLVED (2026-07-17):** consolidated to 2 wallets (Points in-run,
-  Legacy meta) + XP as a level bar. See the Currency bullet under v1 DIRECTION.
+  Gold Coins meta — built) + XP as a level bar. See the Currency bullet under v1 DIRECTION.
 - **Round-based loop vs GZ's timed nights + weather/airdrop/day-night** were both picked. Resolution:
   OO rounds drive progression; GZ time-based events (weather, airdrop, night events, day/night light)
   run on wall-clock timers layered over rounds. Flag if that dual clock feels incoherent in play.

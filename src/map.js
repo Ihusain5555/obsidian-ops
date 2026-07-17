@@ -355,7 +355,7 @@ export function buildMap(scene) {
 
   // --- Wall-buy weapon kiosks (free-standing lit panels on posts) ---
   const wallBuys = [
-    { id: 'viper', name: 'VIPER SMG', price: 1250, kind: 'smg', pos: [-7, 20], face: Math.PI / 2 },
+    { id: 'viper', name: 'VIPER SMG', price: 1000, kind: 'smg', pos: [-7, 20], face: Math.PI / 2 },
     { id: 'bulwark', name: 'BULWARK-12', price: 1500, kind: 'shotgun', pos: [7, 20], face: -Math.PI / 2 },
     { id: 'ronin', name: 'RONIN-7', price: 1750, kind: 'rifle', pos: [-7, -24], face: Math.PI / 2 },
     { id: 'havoc', name: 'HAVOC LMG', price: 3500, kind: 'lmg', pos: [7, -24], face: -Math.PI / 2 },

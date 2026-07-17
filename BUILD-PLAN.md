@@ -59,15 +59,18 @@ Legend: `[x]` done · `[~]` partial · `[ ]` queued
 - [ ] [OO] headshots + crit rewards + damage-mult stacking (kept). [GZ] explosive props + hold-to-refill ammo station.
 
 ## M7 — Economy, perks & items   (CONSOLIDATED to 2 currencies + level bar, owner 2026-07-17)
-- [ ] **POINTS = the one in-run wallet** (merges OO points + GZ scrap + GZ coins). Earn: every
-      hit/kill/headshot/boss/repair + former scrap sources (bounties, rescue, airdrop) + elite/boss
-      bonuses. Spend: perks, guns, ammo, box, overclock, gates, chips, consumables, attachments,
-      run stat-boosts. **Build a single unified price ladder** (e.g. consumables ~100–400, attachments
-      ~500–800, perks ~2000–4000, overclock 5000) so cheap and expensive buys coexist coherently.
+- [~] **POINTS = the one in-run wallet** — already live from the OO core (earn per hit/kill/headshot/
+      boss/repair; spend on perks/guns/ammo/box/overclock/gates/chips). Scrap & Coins are simply never
+      added as separate wallets, so the consolidation is satisfied. PENDING: fold future consumables/
+      attachments/run-stat-boosts onto Points with one unified price ladder once those shops exist.
 - [ ] **XP = free level bar, not a wallet** — 1/kill (elite 4), fills `10 + level*6` → pick 1 of 3
       free upgrades (speed/HP/damage/stamina/armor + tradeoffs).
-- [ ] **LEGACY = only meta currency** — % of leftover Points banked on death → permanent account
-      upgrades from the menu. New additive localStorage key.
+- [x] **GOLD COINS = meta currency — DONE (pulled forward 2026-07-17)** — persistent, earned
+      10–100/regular + 500/boss (+25% SCAVENGER); key `obsidian-city-meta`. New `src/meta.js`; HUD gold
+      readout + death-screen tally; GOLD UPGRADES menu panel with 5 permanent upgrades (Head Start,
+      Vitality, Munitions, Fortune, Scavenger) applied on run start. Verified in-browser.
+- [x] **Rebalance pass 1 — DONE** — start Points 500→650; Viper 1250→1000 (arm up in the bigger city).
+      Full Points-ladder pass waits until consumables/attachments exist (can't balance missing rungs).
 - [ ] Storefronts (all take Points): OO perk machines/wall-buys/box/overclock + a GZ-style trader for
       consumables/attachments + a "power" shelf for run stat-boosts. Perk draft + hidden synergies.
 - [ ] [GZ] consumables belt; pity drop /10.
