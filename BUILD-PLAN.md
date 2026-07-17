@@ -33,6 +33,8 @@ Legend: `[x]` done · `[~]` partial · `[ ]` queued
       ammo/weapon cluster, perk badges + chip box, power-up timer chips, dynamic crosshair.
 - [ ] [GZ] Add: status stack (armor/stamina/battery/XP + level badge), night·time·kills strip,
       session stats panel, consumables HUD row, boss health bar, status-effect indicators.
+      NOTE (economy consolidation): HUD shows only ONE wallet — Points (OO's existing counter) — plus
+      the XP level badge. No separate scrap/coins/gem readouts; Legacy shows on menu/death only.
 - [ ] [GZ] Minimap (circular canvas radar) + compass strip.
 - [ ] [GZ] Feedback/juice: hitstop frames, combo counter, low-health heartbeat, death cam, enemy health
       bars + stagger, night banner, screenshot key. [OO] keep hitmarker, tracers, particle blood, zombie flash.
@@ -56,11 +58,21 @@ Legend: `[x]` done · `[~]` partial · `[ ]` queued
       attachments, auto-weapons (orbiting blade/homing/aura/lightning + evolves), weapon skins.
 - [ ] [OO] headshots + crit rewards + damage-mult stacking (kept). [GZ] explosive props + hold-to-refill ammo station.
 
-## M7 — Economy, perks & items
-- [ ] [OO] points primary: risk-priced map, perk machines (4-slot), power-up drops, stim chips (kept).
-- [ ] [GZ] add currencies: scrap/coins/XP/legacy tracks; trader + rotating deal; coin shop; legacy death-tax.
-- [ ] [GZ] perk draft + hidden synergies; XP upgrade draft + tradeoffs; consumables belt; pity drop /10.
+## M7 — Economy, perks & items   (CONSOLIDATED to 2 currencies + level bar, owner 2026-07-17)
+- [ ] **POINTS = the one in-run wallet** (merges OO points + GZ scrap + GZ coins). Earn: every
+      hit/kill/headshot/boss/repair + former scrap sources (bounties, rescue, airdrop) + elite/boss
+      bonuses. Spend: perks, guns, ammo, box, overclock, gates, chips, consumables, attachments,
+      run stat-boosts. **Build a single unified price ladder** (e.g. consumables ~100–400, attachments
+      ~500–800, perks ~2000–4000, overclock 5000) so cheap and expensive buys coexist coherently.
+- [ ] **XP = free level bar, not a wallet** — 1/kill (elite 4), fills `10 + level*6` → pick 1 of 3
+      free upgrades (speed/HP/damage/stamina/armor + tradeoffs).
+- [ ] **LEGACY = only meta currency** — % of leftover Points banked on death → permanent account
+      upgrades from the menu. New additive localStorage key.
+- [ ] Storefronts (all take Points): OO perk machines/wall-buys/box/overclock + a GZ-style trader for
+      consumables/attachments + a "power" shelf for run stat-boosts. Perk draft + hidden synergies.
+- [ ] [GZ] consumables belt; pity drop /10.
 - [ ] [GZ] **Chests (3/night), invisible until active & ready to open** (owner note); rare/legendary rolls.
+- Cosmetics (skins) leave the combat economy → achievements/bestiary or Legacy.
 
 ## M8 — Pacing & events
 - [ ] [OO] discrete rounds + intermission + boss cadence (primary clock, kept).
@@ -99,6 +111,7 @@ Legend: `[x]` done · `[~]` partial · `[ ]` queued
   currency. Menu: OO style, GZ loadout-hub content folded in. Health: OO regen + GZ armor layer.
   Rounds: OO clock primary; GZ time events layered. Enemies: OO caste base + GZ roster on top.
 
-### Open design flags (see CLAUDE.md)
-- Four economies may confuse players — consider consolidation before v1 lock.
-- Dual clock (rounds + wall-clock events) — verify it reads coherently in play.
+### Design flags
+- ✅ RESOLVED (2026-07-17): economy consolidated to 2 currencies (Points in-run + Legacy meta) + XP
+  level bar. Scrap & Coins merged into Points; XP reclassified as a level meter, not a wallet.
+- OPEN: dual clock (OO rounds + wall-clock weather/airdrop events) — verify it reads coherently in play.

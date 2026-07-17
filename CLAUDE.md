@@ -64,8 +64,17 @@ these resolutions are binding for every overlap:
 - **OO is primary; GZ is additive.** Round-based loop (kill-all-to-advance + intermission),
   headshot gunplay with ADS, dynamic crosshair, and OO's orange-on-blue-black identity stay primary.
   GZ layers (weather, events, day/night, companion, vehicle, meta, minimap, roster variety) sit on top.
-- **Currency:** OO **points** stay the in-game combat currency (perks, wall-buys, box, overclock).
-  GZ's scrap/coins/XP/legacy layer on as the meta/leveling tracks — do NOT replace points.
+- **Currency — CONSOLIDATED to 2 wallets + a level bar** (owner decision 2026-07-17):
+  - **POINTS** — the single in-run wallet (resets on death). Merges OO points + GZ scrap + GZ coins.
+    Earn from every hit/kill/headshot/boss/repair (plus former scrap sources: bounties, rescue,
+    airdrop; elites/bosses pay bonus Points). Spend on EVERYTHING in-run: perks, guns, ammo, mystery
+    box, overclock, gates, chips, consumables (former trader stock), attachments, and run-long stat
+    boosts (former coin shop). Needs one unified price ladder in M7.
+  - **XP = a level bar, not a wallet.** Earn 1/kill (elite 4); fills `10 + level*6`; each level → pick
+    1 of 3 FREE upgrades. Never spent.
+  - **LEGACY** — the only cross-run meta currency (persists). Earn a % of leftover Points banked on
+    death; spend on permanent account upgrades from the menu. New additive localStorage key.
+  - Cosmetics (skins) leave the combat economy → earned via achievements/bestiary or bought with Legacy.
 - **Menu:** keep OO's cinematic menu **style**, but incorporate the GZ loadout-hub content
   (difficulty, loadout, mutators, companion role, nickname, records, meta panels) into it. Don't lose
   features.
@@ -83,8 +92,8 @@ The full feature ledger (every picked OO + GZ system, mapped to milestones with 
 
 ## Design flags (raised, not yet decided by owner)
 
-- **Four economies is a lot** (points + scrap + coins + XP + legacy). Implementing as directed
-  (points primary), but this may confuse players; worth a consolidation pass before v1 lock.
+- ~~Four economies is a lot~~ **RESOLVED (2026-07-17):** consolidated to 2 wallets (Points in-run,
+  Legacy meta) + XP as a level bar. See the Currency bullet under v1 DIRECTION.
 - **Round-based loop vs GZ's timed nights + weather/airdrop/day-night** were both picked. Resolution:
   OO rounds drive progression; GZ time-based events (weather, airdrop, night events, day/night light)
   run on wall-clock timers layered over rounds. Flag if that dual clock feels incoherent in play.
